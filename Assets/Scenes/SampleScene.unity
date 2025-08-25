@@ -1646,7 +1646,7 @@ Transform:
   m_GameObject: {fileID: 727129725}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 5.33, y: 0.03, z: 0}
+  m_LocalPosition: {x: 6.25, y: 0.03, z: 0}
   m_LocalScale: {x: 0.4111, y: 0.4111, z: 0.4111}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2881,7 +2881,7 @@ Transform:
   m_GameObject: {fileID: 1229512990}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.64, y: 1.12, z: 0}
+  m_LocalPosition: {x: 3.25, y: 1.91, z: 0}
   m_LocalScale: {x: 0.5, y: 1.15, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2904,7 +2904,7 @@ MonoBehaviour:
   inicio: {fileID: 32241}
   velocidade: 100
   velocidadeMaxima: 5
-  forcaPulo: 15
+  forcaPulo: 20
   distanciaRaycast: 0.6
 --- !u!1 &1580295057
 GameObject:
