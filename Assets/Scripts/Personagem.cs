@@ -1,15 +1,24 @@
-using UnityEditor.U2D.Aseprite;
+
+using TMPro;
 using UnityEngine;
 
 public class Personagem : MonoBehaviour
 {
 
-    public Transform inicio;
+
+    TextMeshProUGUI textoMoedas;
+    TextMeshProUGUI textoVidas;
+
+    Transform projetil;
+    Transform inicio;
     int moedas = 0;
+    public int vidas = 3;
     public float velocidade = 5;
     public float velocidadeMaxima = 5;
     public float forcaPulo = 10;
     public float distanciaRaycast = 0.6f;
+
+    bool estaOlhandoParaDireita = true;
 
     bool podePular = true;
 
@@ -19,6 +28,13 @@ public class Personagem : MonoBehaviour
     void Start()
     {
         rigidbody = transform.GetComponent<Rigidbody2D>();
+
+        textoMoedas = GameObject.Find("Text (TMP)").transform.GetComponent<TextMeshProUGUI>();
+        textoVidas = GameObject.Find("Vidas").transform.GetComponent<TextMeshProUGUI>();
+        projetil = GameObject.Find("Tiro").transform;
+        inicio = GameObject.Find("Inicio").transform;
+
+        textoVidas.text = "Vidas: <color=green>" + vidas + "</color>";
         transform.position = inicio.position;
     }
 
@@ -27,8 +43,38 @@ public class Personagem : MonoBehaviour
     {
 
         // Lógica do movimento
-
         float horizontal = Input.GetAxisRaw("Horizontal");
+        if (horizontal == 1) // Vira pra direita
+        {
+            transform.eulerAngles = new Vector2(0, 0);
+            estaOlhandoParaDireita = true;
+        }
+        if(horizontal == -1) // Vira pra esquerda
+        {
+            transform.eulerAngles = new Vector2(0, 180);
+            estaOlhandoParaDireita = false;
+        }
+
+        // Lógica do tiro
+        if (Input.GetKeyDown(KeyCode.F) == true)
+        {
+            Transform instanciado = Instantiate(projetil);
+            instanciado.position = transform.position;
+            instanciado.GetComponent<Projetil>().enabled = true;
+
+            if (estaOlhandoParaDireita == true)
+            {
+                instanciado.GetComponent<Projetil>().direcao = new Vector2(1, 0);
+            }
+            else
+            {
+                instanciado.GetComponent<Projetil>().direcao = new Vector2(-1, 0);
+            }
+
+            //instanciado.GetComponent<Projetil>().direcao = new Vector2( estaOlhandoParaDireita == true ? 1 : -1 , 0);
+
+        }
+
         horizontal = horizontal * velocidade * Time.deltaTime;
 
         Vector2 movimento = new Vector2(horizontal, 0);
@@ -40,11 +86,11 @@ public class Personagem : MonoBehaviour
 
         // Forma 3 de fazer o pulo: raycast
         podePular = Physics2D.Raycast(
-            transform.position,
-            Vector2.down,
-            distanciaRaycast,
-            LayerMask.GetMask("Ground")
-        );
+                transform.position,
+                Vector2.down,
+                distanciaRaycast,
+                LayerMask.GetMask("Ground")
+            );
 
         // Forma 2 de fazer o pulo: verificando sobreposição de colisões
         //podePular = Physics2D.OverlapBox(
@@ -79,17 +125,28 @@ public class Personagem : MonoBehaviour
         {
             Destroy(collision.gameObject);
             moedas++;
-            Debug.ClearDeveloperConsole();
-            Debug.Log("Moedas atuais: " + moedas);
-
+            textoMoedas.text = "Moedas: <color=yellow>"+moedas+"</color>";
         }
 
         if (collision.name.Contains("Limbo"))
         {
-            Debug.ClearDeveloperConsole();
-            Debug.Log("Você caiu! E perdeu todas suas moedas");
             moedas = 0;
             transform.position = inicio.position;
+            vidas--;
+            string cor = "green";
+            if(vidas == 2)
+            {
+                cor = "yellow";
+            }
+            if(vidas == 1)
+            {
+                cor = "red";
+            }
+            if( vidas <= 0)
+            {
+                cor = "black";
+            }
+            textoVidas.text = "Vidas: <color="+cor+">" + vidas + "</color>";
         }
 
         if (collision.name.Contains("Fim"))
@@ -103,38 +160,3 @@ public class Personagem : MonoBehaviour
 
 
 }
-
-
-
-
-/*
- 
-    -----|-----|-----| ATIVIDADE |-----|-----|----- 
-    
-    Criar uma scene nova para fazer a atividade.
-
-    Sua scene deve ter:
-    
-    1. Um personagem que se move e pula
-        -- Você não deve usar o linearVelocity para se mover
-        -- Use o addForce ou movimentação pelo transform
-    
-    2. Moedas para serem pegas
-        -- Ao pegar uma moeda, mostre o contador no console
-
-    3. Adicione plataformas móveis horizontais e verticais
-        -- ATENÇÃO: você PRECISA criar esse script usando
-           o ChatGPT ou outra IA de sua preferência
-
-    4. Se o personagem cair fora da fase, ele deve perder
-        todas as moedas e voltar para o início
-
-    5. Ao chegar no final da fase deve aparecer uma mensagem
-        indicando que o jogador venceu
-
-
-
-
- 
- 
- */
