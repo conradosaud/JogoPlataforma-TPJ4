@@ -1027,7 +1027,7 @@ MonoBehaviour:
   velocidade: 100
   velocidadeMaxima: 5
   forcaPulo: 20
-  distanciaRaycast: 1
+  distanciaRaycast: 2
 --- !u!50 &1632766624
 Rigidbody2D:
   serializedVersion: 5
