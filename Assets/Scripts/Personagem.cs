@@ -5,10 +5,10 @@ using UnityEngine;
 public class Personagem : MonoBehaviour
 {
 
-
     TextMeshProUGUI textoMoedas;
     TextMeshProUGUI textoVidas;
 
+    Animator animator;
     Transform projetil;
     Transform inicio;
     int moedas = 0;
@@ -28,6 +28,7 @@ public class Personagem : MonoBehaviour
     void Start()
     {
         rigidbody = transform.GetComponent<Rigidbody2D>();
+        animator = transform.GetComponent<Animator>();
 
         textoMoedas = GameObject.Find("Text (TMP)").transform.GetComponent<TextMeshProUGUI>();
         textoVidas = GameObject.Find("Vidas").transform.GetComponent<TextMeshProUGUI>();
@@ -82,6 +83,20 @@ public class Personagem : MonoBehaviour
         rigidbody.linearVelocity += movimento;
         rigidbody.linearVelocityX = Mathf.Clamp(rigidbody.linearVelocityX, -velocidadeMaxima, velocidadeMaxima);
 
+        if( animator.GetBool("estaPulando") == false )
+        {
+            if (rigidbody.linearVelocityX < 0.1f && rigidbody.linearVelocityX > -0.1f)
+            {
+                animator.SetBool("estaAndando", false);
+            }
+            else
+            {
+                animator.SetBool("estaAndando", true);
+            }
+        }
+
+        
+      
         // Lógica do pulo
 
         // Forma 3 de fazer o pulo: raycast
@@ -100,12 +115,14 @@ public class Personagem : MonoBehaviour
         //    LayerMask.GetMask("Chao")
         //);
 
+        animator.SetBool("estaPulando", !podePular);
+
         bool pulo = Input.GetButtonDown("Jump");
         if( pulo == true && podePular == true )
         {
             rigidbody.AddForce(new Vector2(0, forcaPulo), ForceMode2D.Impulse);
             podePular = false;
-        }
+        }       
 
     }
 
